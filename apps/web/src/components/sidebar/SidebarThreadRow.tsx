@@ -1700,10 +1700,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       case "branch":
         if (!checkoutThread.branch) return null;
         return token.form === "compact" ? (
-          <>
-            {spotlightLamp}
-            {compactBranch}
-          </>
+          compactBranch
         ) : (
           <span
             className={cn(
@@ -1711,7 +1708,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
               sidebarRowItemFlexClassName(token, titleStretches),
             )}
           >
-            {spotlightLamp}
             {worktreeIndicator}
             <span className="flex min-w-0">{branchName}</span>
           </span>
@@ -1726,9 +1722,15 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         return issueBadge;
       case "agents":
         return (
-          <span aria-hidden className="pointer-events-none inline-flex shrink-0 items-center gap-1">
-            {providerIcon}
-          </span>
+          <>
+            {spotlightLamp}
+            <span
+              aria-hidden
+              className="pointer-events-none inline-flex shrink-0 items-center gap-1"
+            >
+              {providerIcon}
+            </span>
+          </>
         );
       case "spacer":
         return (

@@ -26,7 +26,7 @@ export function SpotlightRow({ threadRef }: { threadRef: ScopedThreadRef }) {
         <T>
           <span>Spotlight</span>
         </T>
-        <span className="truncate text-muted-foreground text-xs">
+        <span className="max-w-full truncate text-muted-foreground text-xs">
           {on ? (
             <T>Main checkout shows this session's files</T>
           ) : status.kind === "elsewhere" ? (
