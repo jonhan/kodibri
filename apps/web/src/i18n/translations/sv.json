@@ -23757,5 +23757,22 @@
   "c92bbabf1eecd3d7": "Förfrågningar om att gå med i T3 Connect",
   "af82430ae1f4707a": "Visa en avisering när en maskin vill ansluta. Om du stänger aviseringen eller avslår förfrågan tystas nya aviseringar i 24 timmar.",
   "01a419e11bbdf6df": "Lägg till maskin",
-  "db97f5806fa2df30": "Rapporterat namn"
+  "db97f5806fa2df30": "Rapporterat namn",
+  "269f0ac8466c9364": "Stäng av Spotlight",
+  "91e435fd6271ffae": "Slå på Spotlight",
+  "15e4bba66289cdaa": "en annan session",
+  "b10e5b45ae8c1106": [
+    "Flytta Spotlight till den här sessionen?\nSpotlight är på i ”",
+    ["other"],
+    "”. Om du flyttar det hamnar den här sessionens filer i huvudutcheckningen och Spotlight stängs av där."
+  ],
+  "43770a75239a7fce": "Det gick inte att stänga av Spotlight",
+  "1e0b8808945c8099": "Det gick inte att slå på Spotlight",
+  "6025346462d846c4": { "t": "span", "i": 1, "c": "Spotlight" },
+  "94c257805359f482": "Huvudutcheckningen visar den här sessionens filer",
+  "991cd3e6c1538694": "På i en annan session",
+  "80f64abf31b71df4": ["På i ”", { "i": 1, "v": "v" }, "”"],
+  "bdf77e2938fb6964": "Testa den här sessionen i huvudutcheckningen",
+  "edaa20277688a041": "Tråd: Växla Spotlight",
+  "1a6d205ba0e26de5": "Spotlight är på"
 }

@@ -1,6 +1,7 @@
 import { formatModelSlugName } from "@t3tools/shared/model";
 import { useSharedThreadPullRequestBadge } from "~/state/pullRequests";
 import { useAtomMount, useAtomValue } from "@effect/atom-react";
+import { isSpotlightHolder } from "@t3tools/client-runtime/state/vcs";
 import { asLaunchingThread } from "@t3tools/client-runtime/state/thread-inbox";
 import { ThreadHoverCard, ThreadHoverCardTrigger } from "../ThreadHoverCard";
 import { ThreadTerminalStatusButton } from "../ThreadStatusIndicators";
@@ -62,6 +63,7 @@ import {
   Undo2Icon,
   UnplugIcon,
   XIcon,
+  LampDeskIcon,
 } from "lucide-react";
 import {
   memo,
@@ -84,6 +86,7 @@ import { useOpenPrLink } from "../../lib/openPullRequestLink";
 import { useUiStateStore } from "../../uiStateStore";
 import { useThreadSelectionStore } from "../../threadSelectionStore";
 import { useNowMinute } from "../../hooks/useNowMinute";
+import { environmentSpotlightAtom } from "../../state/spotlight";
 import { vcsEnvironment, vcsBranchRevalidation } from "../../state/vcs";
 import { useEnvironmentQuery } from "../../state/query";
 import { threadEnvironment } from "../../state/threads";
@@ -1600,6 +1603,25 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       <GitBranchIcon aria-hidden className="size-3 shrink-0 text-icon-muted" />
     </SharedTooltipTrigger>
   ) : null;
+  const holdsSpotlight = useAtomValue(environmentSpotlightAtom(thread.environmentId), (state) =>
+    isSpotlightHolder(state, thread.worktreePath),
+  );
+  const spotlightLabel = gt`Spotlight is on`;
+  const spotlightLamp = holdsSpotlight ? (
+    <SharedTooltipTrigger
+      render={
+        <span
+          role="img"
+          aria-label={spotlightLabel}
+          className="inline-flex shrink-0 items-center"
+        />
+      }
+      side="top"
+      label={spotlightLabel}
+    >
+      <LampDeskIcon aria-hidden className="size-3 shrink-0 text-primary" />
+    </SharedTooltipTrigger>
+  ) : null;
   const worktreeIndicator = <ThreadWorktreeIndicator thread={checkoutThread} />;
   const branchName = checkoutThread.branch ? (
     <MiddleTruncate value={checkoutThread.branch} showTitle={false} />
@@ -1678,7 +1700,10 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       case "branch":
         if (!checkoutThread.branch) return null;
         return token.form === "compact" ? (
-          compactBranch
+          <>
+            {spotlightLamp}
+            {compactBranch}
+          </>
         ) : (
           <span
             className={cn(
@@ -1686,6 +1711,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
               sidebarRowItemFlexClassName(token, titleStretches),
             )}
           >
+            {spotlightLamp}
             {worktreeIndicator}
             <span className="flex min-w-0">{branchName}</span>
           </span>

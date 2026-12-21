@@ -7,15 +7,22 @@ import {
   WorktreeMcpHandoffInput,
   WorktreeMcpHandoffResult,
   WorktreeMcpStatusResult,
+  SpotlightError,
+  SpotlightState,
   ThreadId,
 } from "@t3tools/contracts";
+import * as FileSystem from "effect/FileSystem";
+import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
+import * as GitWorkflowService from "../../../git/GitWorkflowService.ts";
+import * as TaskFolders from "../../../workspace/TaskFolders.ts";
 import * as ProjectService from "../../../project/ProjectService.ts";
 import * as ThreadManagementService from "../../../orchestration-v2/ThreadManagementService.ts";
 import { McpSchema, Tool, Toolkit } from "effect/ai";
 
 import * as McpInvocationContext from "../../McpInvocationContext.ts";
 import * as WorktreeMcpService from "../../WorktreeMcpService.ts";
+import * as SpotlightService from "../../../git/SpotlightService.ts";
 
 const dependencies = [
   McpInvocationContext.McpInvocationContext,
@@ -84,7 +91,37 @@ const WorktreeListTool = Tool.make("t3_worktree_list", {
 })
   .annotate(Tool.Readonly, true)
   .annotate(Tool.Destructive, false);
+const WorktreeSpotlightTool = Tool.make("t3_worktree_spotlight", {
+  description:
+    "Turn Spotlight on or off for THIS thread's worktree. While on, the main checkout mirrors the worktree's files (ignored files stay) so tools that only run there test this work; off restores it. `replace` takes it from another worktree.",
+  parameters: Schema.Struct({
+    enabled: Schema.Boolean,
+    replace: Schema.optional(Schema.Boolean),
+  }),
+  success: SpotlightState,
+  failure: Schema.Union([WorktreeMcpFailure, OrchestratorMcpFailure, SpotlightError]),
+  failureMode: "return",
+  // The rest guard the main checkout against threads still running there.
+  dependencies: [
+    McpInvocationContext.McpInvocationContext,
+    ThreadManagementService.ThreadManagementService,
+    SpotlightService.SpotlightService,
+    FileSystem.FileSystem,
+    Path.Path,
+    GitWorkflowService.GitWorkflowService,
+    ProjectService.ProjectService,
+    TaskFolders.TaskFolders,
+  ],
+})
+  .annotate(Tool.Title, "Toggle Spotlight for this thread's worktree")
+  .annotate(Tool.Readonly, false)
+  .annotate(Tool.Destructive, false)
+  .annotate(Tool.Idempotent, true)
+  .annotate(Tool.OpenWorld, false)
+  .annotate(McpSchema.EnabledWhen, McpInvocationContext.hiddenFromOutsideClients);
+
 export const WorktreeToolkit = Toolkit.make(
+  WorktreeSpotlightTool,
   WorktreeHandoffTool,
   WorktreeStatusTool,
   WorktreeListTool,

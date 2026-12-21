@@ -22,7 +22,8 @@ import {
   workspaceHasColumns,
 } from "../layout/workspace/workspace-selection-store";
 import { T3KeyboardCommands } from "../../native/T3KeyboardCommands";
-import { useQuietThreadShell } from "../../state/entities";
+import { useProject, useQuietThreadShell } from "../../state/entities";
+import { useThreadSpotlight } from "../../state/spotlight";
 import type { GitActionProgress } from "../../state/use-vcs-action-state";
 import { GitActionProgressOverlay } from "../threads/GitActionProgressOverlay";
 import { CommandPalette } from "./CommandPalette";
@@ -61,6 +62,21 @@ export function HardwareKeyboardCommandProvider({
   const activeThreadRef = useMemo(() => parseActiveThreadPath(pathname), [pathname]);
   // Quiet, so a streaming thread does not rebuild the copy target, `onCommand` and the palette.
   const activeThread = useQuietThreadShell(activeThreadRef);
+  const activeProject = useProject(
+    activeThread
+      ? { environmentId: activeThread.environmentId, projectId: activeThread.projectId }
+      : null,
+  );
+  const spotlight = useThreadSpotlight(
+    activeThread
+      ? {
+          environmentId: activeThread.environmentId,
+          workspaceRoot: activeProject?.workspaceRoot ?? null,
+          worktreePath: activeThread.worktreePath,
+        }
+      : null,
+  );
+  const spotlightAvailable = spotlight.status.kind !== "unavailable" && spotlight.canToggle;
   const copyTarget = useMemo(
     () =>
       activeThreadRef === null
@@ -127,10 +143,11 @@ export function HardwareKeyboardCommandProvider({
       commands.add("terminal");
       commands.add("review");
       if (pathname.split("/")[4] !== "terminal") commands.add("copyThreadReference");
+      if (spotlightAvailable) commands.add("spotlight");
     }
     return [...commands];
     // oxlint-disable-next-line react/memo-dependencies -- registrationVersion invalidates the snapshot of the external keyboard-command registry.
-  }, [activeThreadRef, pathname, registrationVersion, navigation]);
+  }, [activeThreadRef, pathname, registrationVersion, navigation, spotlightAvailable]);
 
   const onCommand = useCallback(
     (command: HardwareKeyboardCommand) => {
@@ -162,6 +179,10 @@ export function HardwareKeyboardCommandProvider({
         return;
       }
 
+      if (command === "spotlight") {
+        spotlight.toggle();
+        return;
+      }
       if (command === "newTask") {
         navigation.dispatch(selectWorkspaceDetail({ name: "Thread", params: { draft: {} } }));
         return;
@@ -193,7 +214,7 @@ export function HardwareKeyboardCommandProvider({
         navigation.navigate("ThreadReview", thread);
       }
     },
-    [messages, copyTarget, navigation, pathname, showCopyFeedback],
+    [messages, copyTarget, navigation, pathname, showCopyFeedback, spotlight],
   );
 
   const palette = useMemo(

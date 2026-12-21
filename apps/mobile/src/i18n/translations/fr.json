@@ -14788,5 +14788,22 @@
   "35191466396e93e0": ["+", ["percent"], " % maintenant"],
   "eb1790e015a8b351": ["+", ["percent"], " % Réinitialisation imminente"],
   "8e371011c030c973": ["+", ["percent"], " % dans ", ["duration"]],
-  "69b9a667f6add019": ["Référence dans ", ["source"]]
+  "69b9a667f6add019": ["Référence dans ", ["source"]],
+  "15e4bba66289cdaa": "une autre session",
+  "7a42af3897fc9353": "Déplacer Spotlight vers cette session ?",
+  "55f6c5a43c2c4848": [
+    "Spotlight est activé dans « ",
+    ["other"],
+    " ». Le déplacer place les fichiers de cette session dans le checkout principal et y désactive Spotlight."
+  ],
+  "c7f9555db412b6d2": "Déplacer Spotlight",
+  "43770a75239a7fce": "Impossible de désactiver Spotlight",
+  "1e0b8808945c8099": "Impossible d’activer Spotlight",
+  "be36cbf48c7b7de1": "Activer/désactiver Spotlight",
+  "bbc022d184d877ea": "Spotlight",
+  "c757d35c6f6c5932": "Le checkout principal affiche les fichiers de cette session",
+  "5d439598985cef12": "Actif dans une autre session",
+  "8fd869c8942006f5": ["Actif dans « ", ["title"], " »"],
+  "9ff9de27e6c885f0": "Tester cette session dans le checkout principal",
+  "b447d6cc43e835b5": "Activé"
 }

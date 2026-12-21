@@ -17,7 +17,8 @@ import {
 } from "../../navigation/rootNavigation.ts";
 import { subscribeTabSplitLayout } from "../../navigation/splitView.ts";
 import { beginNewChat } from "../../state/newChat.ts";
-import { environmentThreadShells } from "../../state/threads.ts";
+import { useThreadSpotlight } from "../../state/spotlight.ts";
+import { environmentThreadShells, projectAtomOrNone } from "../../state/threads.ts";
 import { copyText, hideToast, setHardwareKeyboardCommands, showToast } from "../../ui/uikit.ts";
 import {
   commandPaletteOpenAtom,
@@ -35,6 +36,7 @@ import {
 } from "./hardwareKeyboardCommands.ts";
 
 const NO_THREAD = Atom.make(null);
+const NO_PROJECT = Atom.make(null);
 
 /**
  * Mirrors apps/mobile's HardwareKeyboardCommandProvider:
@@ -49,6 +51,21 @@ export function HardwareKeyboardCommandProvider() {
   const activeThread = useAtomValue(
     activeThreadRef ? environmentThreadShells.threadShellAtom(activeThreadRef) : NO_THREAD,
   );
+  const activeProject = useAtomValue(
+    activeThread
+      ? projectAtomOrNone(activeThread.environmentId, activeThread.projectId)
+      : NO_PROJECT,
+  );
+  const spotlight = useThreadSpotlight(
+    activeThread
+      ? {
+          environmentId: activeThread.environmentId,
+          workspaceRoot: activeProject?.workspaceRoot || null,
+          worktreePath: activeThread.worktreePath,
+        }
+      : null,
+  );
+  const spotlightAvailable = spotlight.status.kind !== "unavailable" && spotlight.canToggle;
   const registrationVersion = useSyncExternalStore(
     subscribeToHardwareKeyboardCommandRegistrations,
     getHardwareKeyboardCommandRegistrationVersion,
@@ -96,10 +113,18 @@ export function HardwareKeyboardCommandProvider() {
       commands.add("terminal");
       commands.add("review");
       if (activeRoute.name !== "ThreadTerminal") commands.add("copyThreadReference");
+      if (spotlightAvailable) commands.add("spotlight");
     }
     return [...commands];
+  }, [
+    activeRoute.name,
+    activeThreadRef,
+    paletteOpen,
     // oxlint-disable-next-line react/memo-dependencies -- registrationVersion and splitControlsKey invalidate external command/split snapshots.
-  }, [activeRoute.name, activeThreadRef, paletteOpen, registrationVersion, splitControlsKey]);
+    registrationVersion,
+    splitControlsKey,
+    spotlightAvailable,
+  ]);
 
   const onCommand = useCallback(
     (command: HardwareKeyboardCommand) => {
@@ -120,6 +145,11 @@ export function HardwareKeyboardCommandProvider() {
           onDismiss: () => {},
         });
         setTimeout(() => hideToast(), 2_500);
+        return;
+      }
+
+      if (command === "spotlight") {
+        void spotlight.toggle();
         return;
       }
 
@@ -155,7 +185,7 @@ export function HardwareKeyboardCommandProvider() {
         openTabDetail("Chats", "ThreadReview", activeThreadRef);
       }
     },
-    [activeRoute.name, activeThreadRef, copyTarget],
+    [activeRoute.name, activeThreadRef, copyTarget, spotlight],
   );
 
   useEffect(() => {

@@ -113,6 +113,7 @@ const ACTION_ICONS: Record<string, AppSymbolName> = {
   terminal: "terminal",
   review: PullRequestGlyph.pullRequest,
   copyThreadReference: "link",
+  spotlight: "lamp.desk",
 };
 
 function itemIcon(item: CommandPaletteItem): AppSymbolName {
@@ -476,6 +477,11 @@ export function CommandPalette(props: {
         ["terminal", gt`Open terminal`, ["shell", "console"]],
         ["review", gt`Review changes`, ["diff", "git", "pull request"]],
         ["copyThreadReference", gt`Copy PR link or thread`, ["reference", "clipboard"]],
+        ...(activeThread?.worktreePath
+          ? ([
+              ["spotlight", gt`Toggle Spotlight`, ["spotlight", "main checkout", "worktree"]],
+            ] as const)
+          : []),
       ] as const;
       actions.push(
         ...threadActions.map(([command, title, searchTerms]) => ({

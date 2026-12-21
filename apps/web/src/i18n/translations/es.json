@@ -23924,5 +23924,22 @@
   "c92bbabf1eecd3d7": "Solicitudes de acceso a T3 Connect",
   "af82430ae1f4707a": "Recibe una notificación cuando una máquina solicite unirse. Si descartas la notificación o rechazas la solicitud, se silenciarán las notificaciones durante 24 horas.",
   "01a419e11bbdf6df": "Añadir máquina",
-  "db97f5806fa2df30": "Nombre declarado"
+  "db97f5806fa2df30": "Nombre declarado",
+  "269f0ac8466c9364": "Desactivar Spotlight",
+  "91e435fd6271ffae": "Activar Spotlight",
+  "15e4bba66289cdaa": "otra sesión",
+  "b10e5b45ae8c1106": [
+    "¿Mover Spotlight a esta sesión?\nSpotlight está activado en «",
+    ["other"],
+    "». Al moverlo, los archivos de esta sesión pasan al checkout principal y Spotlight se desactiva allí."
+  ],
+  "43770a75239a7fce": "No se pudo desactivar Spotlight",
+  "1e0b8808945c8099": "No se pudo activar Spotlight",
+  "6025346462d846c4": { "t": "span", "i": 1, "c": "Spotlight" },
+  "94c257805359f482": "El checkout principal muestra los archivos de esta sesión",
+  "991cd3e6c1538694": "Activo en otra sesión",
+  "80f64abf31b71df4": ["Activo en «", { "i": 1, "v": "v" }, "»"],
+  "bdf77e2938fb6964": "Prueba esta sesión en el checkout principal",
+  "edaa20277688a041": "Hilo: Alternar Spotlight",
+  "1a6d205ba0e26de5": "Spotlight está activado"
 }

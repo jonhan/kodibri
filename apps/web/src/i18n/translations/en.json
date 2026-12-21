@@ -23616,5 +23616,22 @@
   "c92bbabf1eecd3d7": "T3 Connect join requests",
   "af82430ae1f4707a": "Show a notification when a machine asks to join. Dismissing or rejecting a request silences new notifications for 24 hours.",
   "01a419e11bbdf6df": "Add machine",
-  "db97f5806fa2df30": "Reported name"
+  "db97f5806fa2df30": "Reported name",
+  "269f0ac8466c9364": "Turn off Spotlight",
+  "91e435fd6271ffae": "Turn on Spotlight",
+  "15e4bba66289cdaa": "another session",
+  "b10e5b45ae8c1106": [
+    "Move Spotlight to this session?\nSpotlight is on in “",
+    ["other"],
+    "”. Moving it puts this session's files in the main checkout and turns Spotlight off there."
+  ],
+  "43770a75239a7fce": "Could not turn Spotlight off",
+  "1e0b8808945c8099": "Could not turn on Spotlight",
+  "6025346462d846c4": { "t": "span", "i": 1, "c": "Spotlight" },
+  "94c257805359f482": "Main checkout shows this session's files",
+  "991cd3e6c1538694": "On in another session",
+  "80f64abf31b71df4": ["On in “", { "i": 1, "v": "v" }, "”"],
+  "bdf77e2938fb6964": "Test this session in the main checkout",
+  "edaa20277688a041": "Thread: Toggle Spotlight",
+  "1a6d205ba0e26de5": "Spotlight is on"
 }

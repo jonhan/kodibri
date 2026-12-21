@@ -283,6 +283,7 @@ import * as VcsStatusBroadcaster from "./vcs/VcsStatusBroadcaster.ts";
 import * as VcsProvisioningService from "./vcs/VcsProvisioningService.ts";
 import * as GitWorkflowService from "./git/GitWorkflowService.ts";
 import { assertCheckoutIdle } from "./git/sharedCheckoutGuard.ts";
+import * as SpotlightService from "./git/SpotlightService.ts";
 import { refreshPushedPullRequests } from "./git/refreshPushedPullRequests.ts";
 import { linkCreatedPullRequest } from "./git/linkCreatedPullRequest.ts";
 import * as ReviewService from "./review/ReviewService.ts";
@@ -3433,6 +3434,7 @@ const layerWsRpc = (
         const review = yield* ReviewService.ReviewService;
         const vcsProvisioning = yield* VcsProvisioningService.VcsProvisioningService;
         const vcsStatusBroadcaster = yield* VcsStatusBroadcaster.VcsStatusBroadcaster;
+        const spotlight = yield* SpotlightService.SpotlightService;
         const previewManager = yield* PreviewManager.PreviewManager;
         const portDiscovery = yield* PortScanner.PortDiscovery;
         const providerRegistry = yield* ProviderRegistry.ProviderRegistry;
@@ -4817,6 +4819,22 @@ const layerWsRpc = (
             persistChatAttachments(input).pipe(Effect.map((attachments) => ({ attachments }))),
           [WS_METHODS.subscribeVcsBranch]: (input) =>
             vcsStatusBroadcaster.streamBranchStatus(input),
+          [WS_METHODS.subscribeSpotlight]: (_input) => spotlight.changes,
+          [WS_METHODS.spotlightSet]: (input) =>
+            Effect.context<Effect.Services<ReturnType<typeof assertCheckoutIdle>>>().pipe(
+              Effect.flatMap((services) =>
+                spotlight.set(input, {
+                  beforeCheckout: (root) =>
+                    assertCheckoutIdle("Spotlight.set", root).pipe(Effect.provide(services)),
+                }),
+              ),
+              Effect.tap(({ repositoryRoot }) =>
+                repositoryRoot === null
+                  ? Effect.void
+                  : vcsStatusBroadcaster.refreshAfterCheckout(repositoryRoot),
+              ),
+              Effect.map(({ state }) => state),
+            ),
           [WS_METHODS.vcsRefreshBranch]: (input) =>
             vcsStatusBroadcaster.refreshBranchStatus(input).pipe(Effect.asVoid),
           [WS_METHODS.subscribeWorktreeSetup]: (input) => worktreeSetupTracker.stream(input),

@@ -15859,5 +15859,22 @@
   "35191466396e93e0": ["+", ["percent"], "% teraz"],
   "eb1790e015a8b351": ["+", ["percent"], "% resetuje się za chwilę"],
   "8e371011c030c973": ["+", ["percent"], "% za ", ["duration"]],
-  "69b9a667f6add019": ["Odwołanie w ", ["source"]]
+  "69b9a667f6add019": ["Odwołanie w ", ["source"]],
+  "15e4bba66289cdaa": "innej sesji",
+  "7a42af3897fc9353": "Przenieść Spotlight do tej sesji?",
+  "55f6c5a43c2c4848": [
+    "Spotlight jest włączony w „",
+    ["other"],
+    "”. Przeniesienie umieści pliki tej sesji w głównym checkoucie i wyłączy tam Spotlight."
+  ],
+  "c7f9555db412b6d2": "Przenieś Spotlight",
+  "43770a75239a7fce": "Nie udało się wyłączyć Spotlight",
+  "1e0b8808945c8099": "Nie udało się włączyć Spotlight",
+  "be36cbf48c7b7de1": "Przełącz Spotlight",
+  "bbc022d184d877ea": "Spotlight",
+  "c757d35c6f6c5932": "Główny checkout pokazuje pliki tej sesji",
+  "5d439598985cef12": "Włączony w innej sesji",
+  "8fd869c8942006f5": ["Włączony w „", ["title"], "”"],
+  "9ff9de27e6c885f0": "Przetestuj tę sesję w głównym checkoucie",
+  "b447d6cc43e835b5": "Włączone"
 }

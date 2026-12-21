@@ -14500,5 +14500,22 @@
   "35191466396e93e0": ["+", ["percent"], "% now"],
   "eb1790e015a8b351": ["+", ["percent"], "% Resets momentarily"],
   "8e371011c030c973": ["+", ["percent"], "% in ", ["duration"]],
-  "69b9a667f6add019": ["Reference in ", ["source"]]
+  "69b9a667f6add019": ["Reference in ", ["source"]],
+  "15e4bba66289cdaa": "another session",
+  "7a42af3897fc9353": "Move Spotlight to this session?",
+  "55f6c5a43c2c4848": [
+    "Spotlight is on in “",
+    ["other"],
+    "”. Moving it puts this session's files in the main checkout and turns Spotlight off there."
+  ],
+  "c7f9555db412b6d2": "Move Spotlight",
+  "43770a75239a7fce": "Could not turn Spotlight off",
+  "1e0b8808945c8099": "Could not turn on Spotlight",
+  "be36cbf48c7b7de1": "Toggle Spotlight",
+  "bbc022d184d877ea": "Spotlight",
+  "c757d35c6f6c5932": "Main checkout shows this session's files",
+  "5d439598985cef12": "On in another session",
+  "8fd869c8942006f5": ["On in “", ["title"], "”"],
+  "9ff9de27e6c885f0": "Test this session in the main checkout",
+  "b447d6cc43e835b5": "On"
 }

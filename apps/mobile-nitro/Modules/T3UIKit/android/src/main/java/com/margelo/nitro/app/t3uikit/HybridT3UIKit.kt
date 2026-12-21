@@ -1664,6 +1664,7 @@ class HybridT3UIKit : HybridT3UIKitSpec(), ActivityAttachment {
         KeyEvent.KEYCODE_F -> "focusSearch"
         KeyEvent.KEYCODE_LEFT_BRACKET -> "back"
         KeyEvent.KEYCODE_BACKSLASH -> "toggleSidebar"
+        KeyEvent.KEYCODE_T -> "spotlight"
         in KeyEvent.KEYCODE_1..KeyEvent.KEYCODE_9 ->
           "thread.jump.${event.keyCode - KeyEvent.KEYCODE_1 + 1}"
         else -> null

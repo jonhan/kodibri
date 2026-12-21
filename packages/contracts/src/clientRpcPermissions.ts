@@ -82,6 +82,8 @@ export const CLIENT_GUARDED_RPC_SCOPES = {
   [WS_METHODS.workspaceApproveLayoutCommands]: AuthTerminalOperateScope,
   [WS_METHODS.vcsCreateRef]: AuthSourceControlWriteScope,
   [WS_METHODS.vcsSwitchRef]: AuthSourceControlWriteScope,
+  // Rewrites the files of the repository's main checkout, as switching its branch does.
+  [WS_METHODS.spotlightSet]: AuthSourceControlWriteScope,
   [WS_METHODS.vcsInit]: AuthSourceControlWriteScope,
 
   // Starts an agent session on this environment that can read its logs and database.

@@ -131,6 +131,7 @@ const ACTION_ICONS: Readonly<Record<string, string>> = {
   terminal: "terminal",
   review: "doc.plaintext",
   copyThreadReference: "link",
+  spotlight: "lightbulb",
   shareWithGuest: "person.badge.plus",
   moveWorkspace: "folder",
   toggleSidebar: "sidebar.left",
@@ -564,6 +565,11 @@ function OpenCommandPaletteContent() {
         ["terminal", m(msg("Open terminal")), ["shell", "console"]],
         ["review", m(msg("Review changes")), ["diff", "git", "pull request"]],
         ["copyThreadReference", m(msg("Copy PR link or thread")), ["reference", "clipboard"]],
+        ...(activeThread?.worktreePath
+          ? ([
+              ["spotlight", m(msg("Toggle Spotlight")), ["spotlight", "main checkout", "worktree"]],
+            ] as const)
+          : []),
       ] as const;
       actions.push(
         ...threadActions.map(([command, title, searchTerms]) => ({

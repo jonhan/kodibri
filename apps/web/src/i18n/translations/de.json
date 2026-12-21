@@ -23995,5 +23995,22 @@
   "c92bbabf1eecd3d7": "Beitrittsanfragen für T3 Connect",
   "af82430ae1f4707a": "Benachrichtigen, wenn eine Maschine beitreten möchte. Wenn du die Benachrichtigung schließt oder die Anfrage ablehnst, erhältst du 24 Stunden lang keine neuen Benachrichtigungen.",
   "01a419e11bbdf6df": "Maschine hinzufügen",
-  "db97f5806fa2df30": "Gemeldeter Name"
+  "db97f5806fa2df30": "Gemeldeter Name",
+  "269f0ac8466c9364": "Spotlight ausschalten",
+  "91e435fd6271ffae": "Spotlight einschalten",
+  "15e4bba66289cdaa": "einer anderen Sitzung",
+  "b10e5b45ae8c1106": [
+    "Spotlight in diese Sitzung verschieben?\nSpotlight ist in „",
+    ["other"],
+    "“ aktiv. Beim Verschieben kommen die Dateien dieser Sitzung in den Haupt-Checkout, und Spotlight wird dort ausgeschaltet."
+  ],
+  "43770a75239a7fce": "Spotlight konnte nicht ausgeschaltet werden",
+  "1e0b8808945c8099": "Spotlight konnte nicht eingeschaltet werden",
+  "6025346462d846c4": { "t": "span", "i": 1, "c": "Spotlight" },
+  "94c257805359f482": "Der Haupt-Checkout zeigt die Dateien dieser Sitzung",
+  "991cd3e6c1538694": "In einer anderen Sitzung aktiv",
+  "80f64abf31b71df4": ["In „", { "i": 1, "v": "v" }, "“ aktiv"],
+  "bdf77e2938fb6964": "Diese Sitzung im Haupt-Checkout testen",
+  "edaa20277688a041": "Thread: Spotlight umschalten",
+  "1a6d205ba0e26de5": "Spotlight ist an"
 }

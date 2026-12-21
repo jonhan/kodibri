@@ -52,6 +52,7 @@ import { ThreadDetailsThreadPrRows } from "./ThreadDetailsPrRows";
 import { shortcutLabelForCommand } from "../../keybindings";
 import { cn } from "../../lib/utils";
 import { SlidersHorizontalIcon } from "lucide-react";
+import { SpotlightRow } from "./SpotlightRow";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import {
   THREAD_DETAILS_PANEL_ICON_CLASS,
@@ -277,6 +278,9 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
               <>
                 {show.branch ? (
                   <BranchToolbar layout="panel" panelSection="branch" {...branchToolbarProps} />
+                ) : null}
+                {show.branch && props.isServerThread && folderIsRepo ? (
+                  <SpotlightRow threadRef={activeThreadRef} />
                 ) : null}
                 {show.pullRequests ? (
                   <>

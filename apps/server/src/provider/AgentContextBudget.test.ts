@@ -102,6 +102,7 @@ import * as WorkspacePaths from "../workspace/WorkspacePaths.ts";
 import { buildCodexAdditionalContext } from "./CodexDeveloperInstructions.ts";
 import * as DocumentText from "./DocumentText.ts";
 import * as ModelManifest from "./ModelManifest.ts";
+import * as SpotlightService from "../git/SpotlightService.ts";
 import * as ProviderInstallationGate from "./ProviderInstallationGate.ts";
 import * as ProviderInstanceRegistry from "./ProviderInstanceRegistry.ts";
 import * as ProviderRegistry from "./ProviderRegistry.ts";
@@ -228,6 +229,7 @@ const layerIdentityAndStores = Layer.mergeAll(
 const layerVcs = Layer.mergeAll(
   ServerBrowser.layer,
   GitVcsDriver.layer,
+  SpotlightService.layer.pipe(Layer.provide(GitVcsDriver.layer)),
   VcsDriverRegistry.layer,
   Layer.effect(DeviceService.DeviceService, DeviceService.makeWithHosts(new Map())),
   Layer.effect(

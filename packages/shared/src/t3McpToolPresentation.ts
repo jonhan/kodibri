@@ -274,6 +274,10 @@ const T3_MCP_TOOL_DEFINITIONS = {
     "worktree-handoff",
   ),
   t3_worktree_status: tool(["Get", "Getting", "Got", "thread worktree status"], "worktree-status"),
+  t3_worktree_spotlight: tool(
+    ["Toggle", "Toggling", "Toggled", "Spotlight for this worktree"],
+    "worktree-status",
+  ),
   preview_status: tool(["Get", "Getting", "Got", "preview browser status"], "browser", "browser"),
   preview_open: tool(
     ["Open", "Opening", "Opened", "a page in the preview browser"],

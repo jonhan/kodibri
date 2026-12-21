@@ -18,7 +18,11 @@ import * as Stream from "effect/Stream";
 import * as SubscriptionRef from "effect/SubscriptionRef";
 import { Atom, AtomRegistry } from "effect/reactivity";
 
-import { createEnvironmentRpcCommand, createEnvironmentSubscriptionAtomFamily } from "./runtime.ts";
+import {
+  createEnvironmentRpcCommand,
+  createEnvironmentRpcSubscriptionAtomFamily,
+  createEnvironmentSubscriptionAtomFamily,
+} from "./runtime.ts";
 import type { EnvironmentRegistry } from "../connection/registry.ts";
 import * as EnvironmentSupervisor from "../connection/supervisor.ts";
 import { safeErrorLogAttributes } from "../errors/safeLog.ts";
@@ -485,6 +489,16 @@ export function createVcsEnvironmentAtoms<R, E>(
       concurrency: vcsCommandConcurrency,
       onSettled: invalidateRefs,
     }),
+    spotlight: createEnvironmentRpcSubscriptionAtomFamily(runtime, {
+      label: "environment-data:vcs:spotlight",
+      tag: WS_METHODS.subscribeSpotlight,
+    }),
+    setSpotlight: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:vcs:set-spotlight",
+      tag: WS_METHODS.spotlightSet,
+      scheduler: vcsCommandScheduler,
+      concurrency: vcsCommandConcurrency,
+    }),
     init: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:vcs:init",
       tag: WS_METHODS.vcsInit,
@@ -496,6 +510,7 @@ export function createVcsEnvironmentAtoms<R, E>(
 }
 
 export * from "./gitActions.ts";
+export * from "./spotlight.ts";
 export * from "./vcsAction.ts";
 export * from "./vcsRef.ts";
 export * from "./vcsStatusRevalidation.ts";

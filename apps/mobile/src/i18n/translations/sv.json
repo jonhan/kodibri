@@ -14586,5 +14586,22 @@
   "35191466396e93e0": ["+", ["percent"], " % nu"],
   "eb1790e015a8b351": ["+", ["percent"], " % Återställs strax"],
   "8e371011c030c973": ["+", ["percent"], " % om ", ["duration"]],
-  "69b9a667f6add019": ["Referens i ", ["source"]]
+  "69b9a667f6add019": ["Referens i ", ["source"]],
+  "15e4bba66289cdaa": "en annan session",
+  "7a42af3897fc9353": "Flytta Spotlight till den här sessionen?",
+  "55f6c5a43c2c4848": [
+    "Spotlight är på i ”",
+    ["other"],
+    "”. Om du flyttar det hamnar den här sessionens filer i huvudutcheckningen och Spotlight stängs av där."
+  ],
+  "c7f9555db412b6d2": "Flytta Spotlight",
+  "43770a75239a7fce": "Det gick inte att stänga av Spotlight",
+  "1e0b8808945c8099": "Det gick inte att slå på Spotlight",
+  "be36cbf48c7b7de1": "Växla Spotlight",
+  "bbc022d184d877ea": "Spotlight",
+  "c757d35c6f6c5932": "Huvudutcheckningen visar den här sessionens filer",
+  "5d439598985cef12": "På i en annan session",
+  "8fd869c8942006f5": ["På i ”", ["title"], "”"],
+  "9ff9de27e6c885f0": "Testa den här sessionen i huvudutcheckningen",
+  "b447d6cc43e835b5": "På"
 }

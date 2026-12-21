@@ -25,6 +25,7 @@ import { NativeScrollView } from "../../../native/NativeScrollViewMarker";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AppBar } from "../../../components/ui/AppBar";
 import { ListRow } from "../../../components/ui/ListRow";
+import { ListToggleRow } from "../../../components/ui/ListToggleRow";
 import { ListSection } from "../../../components/ui/ListSection";
 import { groupedListInsets } from "../../../components/ui/listMetrics";
 import { ScreenContent } from "../../../components/ui/ScreenContent";
@@ -46,6 +47,7 @@ import { useThreadSelection } from "../../../state/use-thread-selection";
 import { useSelectedThreadGitActions } from "../../../state/use-selected-thread-git-actions";
 import { useSelectedThreadGitState } from "../../../state/use-selected-thread-git-state";
 import { useSelectedThreadWorktree } from "../../../state/use-selected-thread-worktree";
+import { useThreadSpotlight } from "../../../state/spotlight";
 import { vcsEnvironment } from "../../../state/vcs";
 import { menuItemIconName, statusSummary } from "./gitSheetComponents";
 import { ThreadRepositoryRows } from "./ThreadRepositoryRows";
@@ -112,6 +114,15 @@ function GitOverviewSheetContent(props: GitOverviewSheetProps) {
     project: selectedThreadProject,
     runtime: selectedEnvironmentRuntime,
   });
+  const spotlight = useThreadSpotlight(
+    selectedThread === null
+      ? null
+      : {
+          environmentId: selectedThread.environmentId,
+          workspaceRoot: selectedThreadProject?.workspaceRoot ?? null,
+          worktreePath: selectedThreadWorktreePath,
+        },
+  );
   const gitState = useSelectedThreadGitState(repository);
   const gitActions = useSelectedThreadGitActions(repository);
   const { canWriteSourceControl, canChangeThreadBranch } = gitActions;
@@ -526,6 +537,24 @@ function GitOverviewSheetContent(props: GitOverviewSheetProps) {
                   )
                 }
               />
+              {spotlight.status.kind === "unavailable" ? null : (
+                <ListToggleRow
+                  icon="lamp.desk"
+                  label={gt`Spotlight`}
+                  description={
+                    spotlight.status.kind === "on"
+                      ? gt`Main checkout shows this session's files`
+                      : spotlight.status.kind === "elsewhere"
+                        ? spotlight.holderTitle === null
+                          ? gt`On in another session`
+                          : gt`On in “${{ title: spotlight.holderTitle }}”`
+                        : gt`Test this session in the main checkout`
+                  }
+                  disabled={busy || spotlight.pending || !spotlight.canToggle}
+                  value={spotlight.status.kind === "on"}
+                  onValueChange={spotlight.toggle}
+                />
+              )}
               {linkedPrActions.canLink ? (
                 <ListRow
                   icon="link"

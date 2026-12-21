@@ -190,6 +190,7 @@ import {
   VcsRefreshStatusResponse,
   VcsStatusStreamEvent,
 } from "./git.ts";
+import { SpotlightError, SpotlightSetInput, SpotlightState } from "./spotlight.ts";
 import {
   ReviewBranchCommitsInput,
   ReviewBranchCommitsResult,
@@ -605,6 +606,7 @@ export const WS_METHODS = {
   vcsCreateRef: "vcs.createRef",
   vcsSwitchRef: "vcs.switchRef",
   vcsInit: "vcs.init",
+  spotlightSet: "spotlight.set",
 
   gitRunStackedAction: "git.runStackedAction",
   gitResolvePullRequest: "git.resolvePullRequest",
@@ -805,6 +807,7 @@ export const WS_METHODS = {
   subscribeVcsStatus: "subscribeVcsStatus",
   subscribeVcsBranch: "subscribeVcsBranch",
   vcsRefreshBranch: "vcs.refreshBranch",
+  subscribeSpotlight: "subscribeSpotlight",
   subscribeWorktreeSetup: "subscribeWorktreeSetup",
   worktreeSetupCancel: "worktreeSetup.cancel",
   subscribeTerminalMetadata: "subscribeTerminalMetadata",
@@ -2156,6 +2159,19 @@ const WsVcsSwitchRefRpc = Rpc.make(WS_METHODS.vcsSwitchRef, {
   error: Schema.Union([GitCommandError, EnvironmentAuthorizationError]),
 });
 
+const WsSpotlightSetRpc = Rpc.make(WS_METHODS.spotlightSet, {
+  payload: SpotlightSetInput,
+  success: SpotlightState,
+  error: Schema.Union([SpotlightError, EnvironmentAuthorizationError]),
+});
+
+const WsSubscribeSpotlightRpc = Rpc.make(WS_METHODS.subscribeSpotlight, {
+  payload: Schema.Struct({}),
+  success: SpotlightState,
+  error: EnvironmentAuthorizationError,
+  stream: true,
+});
+
 const WsVcsInitRpc = Rpc.make(WS_METHODS.vcsInit, {
   payload: VcsInitInput,
   error: Schema.Union([VcsError, EnvironmentAuthorizationError]),
@@ -2996,6 +3012,8 @@ export const WsRpcGroup = RpcGroup.make(
   WsVcsRemoveWorktreeRpc,
   WsVcsCreateRefRpc,
   WsVcsSwitchRefRpc,
+  WsSpotlightSetRpc,
+  WsSubscribeSpotlightRpc,
   WsVcsInitRpc,
   WsReviewGetBranchCommitsRpc,
   WsReviewGetDiffPreviewRpc,

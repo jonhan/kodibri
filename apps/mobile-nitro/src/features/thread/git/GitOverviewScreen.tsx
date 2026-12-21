@@ -27,6 +27,7 @@ import {
   useThreadGit,
 } from "./threadGit.ts";
 import { statusSummary } from "./useThreadGitMenu.ts";
+import { useThreadSpotlight } from "../../../state/spotlight.ts";
 
 const ITEM_ICONS: Record<GitActionMenuItem["icon"], string> = {
   commit: "checkmark.circle",
@@ -62,6 +63,15 @@ export function GitOverviewScreen(props?: { readonly inspector?: GitOverviewInsp
   const git = useThreadGit(threadRef);
   const { status, target } = git;
   const busy = git.operationLabel !== null;
+  const spotlight = useThreadSpotlight(
+    target === null
+      ? null
+      : {
+          environmentId: target.environmentId,
+          workspaceRoot: target.workspaceRoot,
+          worktreePath: target.worktreePath,
+        },
+  );
   const isRepo = status?.isRepo ?? true;
   const [refreshing, setRefreshing] = useState(false);
 
@@ -226,6 +236,25 @@ export function GitOverviewScreen(props?: { readonly inspector?: GitOverviewInsp
             chevron
             onPress={() => openFromInspector(() => navigation.push("GitBranches", threadRef))}
           />
+          {spotlight.status.kind === "unavailable" ? null : (
+            <GroupedRow
+              icon="lightbulb"
+              {...(spotlight.status.kind === "on" ? { iconColor: theme.primaryText } : {})}
+              title={m(msg("Spotlight"))}
+              subtitle={
+                spotlight.status.kind === "on"
+                  ? m(msg("Main checkout shows this session's files"))
+                  : spotlight.status.kind === "elsewhere"
+                    ? spotlight.holderTitle === null
+                      ? m(msg("On in another session"))
+                      : m(msg`On in “${{ title: spotlight.holderTitle }}”`)
+                    : m(msg("Test this session in the main checkout"))
+              }
+              detail={spotlight.status.kind === "on" ? m(msg("On")) : m(msg("Off"))}
+              disabled={busy || spotlight.pending || !spotlight.canToggle}
+              onPress={() => void spotlight.toggle()}
+            />
+          )}
         </GroupedSection>
         {worktreePath === null ? null : (
           <GroupedSection key="worktree" title={m(msg("Worktree"))}>

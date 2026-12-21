@@ -60,6 +60,7 @@ import {
   type ScopedProjectRef,
 } from "@t3tools/contracts";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import { useThreadSpotlight } from "../state/spotlight";
 import { useLocation, useNavigate, useRouter } from "@tanstack/react-router";
 import {
   AppWindowIcon,
@@ -88,6 +89,7 @@ import {
   TextSearchIcon,
   UserPlusIcon,
   WorkflowIcon,
+  LampDeskIcon,
 } from "lucide-react";
 import { openThreadFind } from "./chat/threadFindStore";
 import { preloadThreadPullRequestsPanel } from "./chat/rightPanelSurfacePreload";
@@ -581,6 +583,9 @@ function OpenCommandPaletteDialog(props: {
   const settingsSearchItems = useCommandPaletteSettingsItems(deferredQuery.trim().length > 0);
   const { activeDraftThread, activeThread, defaultProjectRef, handleNewThread } =
     useHandleNewThread();
+  const spotlight = useThreadSpotlight(
+    activeThread ? scopeThreadRef(activeThread.environmentId, activeThread.id) : null,
+  );
   const paletteRouteTarget = useThreadRouteTarget();
   const projects = useProjects();
   const issuesPanelEnvironmentId =
@@ -1788,6 +1793,18 @@ function OpenCommandPaletteDialog(props: {
         },
       });
     }
+  }
+
+  if (spotlight.status.kind !== "unavailable" && spotlight.canToggle) {
+    actionItems.push({
+      kind: "action",
+      value: "action:toggle-spotlight",
+      searchTerms: ["spotlight", "main checkout", "test", "worktree"],
+      title: spotlight.status.kind === "on" ? gt`Turn off Spotlight` : gt`Turn on Spotlight`,
+      icon: <LampDeskIcon className={ITEM_ICON_CLASS} />,
+      shortcutCommand: "thread.spotlight",
+      run: spotlight.toggle,
+    });
   }
 
   if (activeThreadReferenceCopyTarget !== null) {

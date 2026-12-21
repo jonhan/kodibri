@@ -25637,5 +25637,22 @@
   "c92bbabf1eecd3d7": "Prośby o dołączenie do T3 Connect",
   "af82430ae1f4707a": "Wyświetl powiadomienie, gdy maszyna poprosi o dołączenie. Zamknięcie powiadomienia lub odrzucenie prośby wycisza nowe powiadomienia na 24 godziny.",
   "01a419e11bbdf6df": "Dodaj maszynę",
-  "db97f5806fa2df30": "Zgłoszona nazwa"
+  "db97f5806fa2df30": "Zgłoszona nazwa",
+  "269f0ac8466c9364": "Wyłącz Spotlight",
+  "91e435fd6271ffae": "Włącz Spotlight",
+  "15e4bba66289cdaa": "innej sesji",
+  "b10e5b45ae8c1106": [
+    "Przenieść Spotlight do tej sesji?\nSpotlight jest włączony w „",
+    ["other"],
+    "”. Przeniesienie umieści pliki tej sesji w głównym checkoucie i wyłączy tam Spotlight."
+  ],
+  "43770a75239a7fce": "Nie udało się wyłączyć Spotlight",
+  "1e0b8808945c8099": "Nie udało się włączyć Spotlight",
+  "6025346462d846c4": { "t": "span", "i": 1, "c": "Spotlight" },
+  "94c257805359f482": "Główny checkout pokazuje pliki tej sesji",
+  "991cd3e6c1538694": "Włączony w innej sesji",
+  "80f64abf31b71df4": ["Włączony w „", { "i": 1, "v": "v" }, "”"],
+  "bdf77e2938fb6964": "Przetestuj tę sesję w głównym checkoucie",
+  "edaa20277688a041": "Wątek: Przełącz Spotlight",
+  "1a6d205ba0e26de5": "Spotlight jest włączony"
 }

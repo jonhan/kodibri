@@ -14743,5 +14743,22 @@
   "35191466396e93e0": ["+", ["percent"], " % ahora"],
   "eb1790e015a8b351": ["+", ["percent"], " % Se restablece en un momento"],
   "8e371011c030c973": ["+", ["percent"], " % en ", ["duration"]],
-  "69b9a667f6add019": ["Referencia en ", ["source"]]
+  "69b9a667f6add019": ["Referencia en ", ["source"]],
+  "15e4bba66289cdaa": "otra sesión",
+  "7a42af3897fc9353": "¿Mover Spotlight a esta sesión?",
+  "55f6c5a43c2c4848": [
+    "Spotlight está activado en «",
+    ["other"],
+    "». Al moverlo, los archivos de esta sesión pasan al checkout principal y Spotlight se desactiva allí."
+  ],
+  "c7f9555db412b6d2": "Mover Spotlight",
+  "43770a75239a7fce": "No se pudo desactivar Spotlight",
+  "1e0b8808945c8099": "No se pudo activar Spotlight",
+  "be36cbf48c7b7de1": "Alternar Spotlight",
+  "bbc022d184d877ea": "Spotlight",
+  "c757d35c6f6c5932": "El checkout principal muestra los archivos de esta sesión",
+  "5d439598985cef12": "Activo en otra sesión",
+  "8fd869c8942006f5": ["Activo en «", ["title"], "»"],
+  "9ff9de27e6c885f0": "Prueba esta sesión en el checkout principal",
+  "b447d6cc43e835b5": "Activado"
 }
