@@ -820,8 +820,12 @@ export default defineConfig({
         rules: { "shadcn/no-raw-colors": "error" },
       },
       {
-        // Third-party marks must retain their exact colors.
-        files: ["apps/web/src/components/Icons.tsx", "apps/web/src/components/JetBrainsIcons.tsx"],
+        // Brand and third-party marks must retain their exact colors.
+        files: [
+          "apps/web/src/components/Icons.tsx",
+          "apps/web/src/components/JetBrainsIcons.tsx",
+          "apps/web/src/components/KodibriMark.tsx",
+        ],
         rules: { "shadcn/no-raw-colors": "off" },
       },
       {
