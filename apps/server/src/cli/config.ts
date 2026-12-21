@@ -28,6 +28,7 @@ import * as ServerConfig from "../config.ts";
 import { expandHomePath, resolveBaseDir } from "../os-jank.ts";
 import { isProcessAlive, readPersistedServerRuntimeState } from "../serverRuntimeState.ts";
 import { isServerOwnershipHeld } from "../serverOwnership.ts";
+import { importT3Settings } from "../t3SettingsImport.ts";
 import { resolveHostCliCommand } from "./invocation.ts";
 import { baseDirFlag, devUrlFlag } from "./serverFlags.ts";
 export { baseDirFlag, sharedServerCommandFlags } from "./serverFlags.ts";
@@ -315,6 +316,7 @@ export const resolveServerConfig = Effect.fn("config.resolveServerConfig")(funct
   if (options?.prepareDirectories !== false) {
     yield* fs.makeDirectory(cwd, { recursive: true });
     yield* ServerConfig.ensureServerDirectories(derivedPaths);
+    yield* importT3Settings(baseDir, derivedPaths);
     yield* fs.makeDirectory(path.dirname(serverTracePath), { recursive: true });
   }
   const persistedObservabilitySettings = yield* loadPersistedObservabilitySettings(

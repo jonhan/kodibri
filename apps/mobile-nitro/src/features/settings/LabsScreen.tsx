@@ -213,7 +213,7 @@ function LabsSettings() {
           title={m(msg`Beta: ${{ feature: m(msg("Fast worktree checkout")) }}`)}
           footer={m(
             msg(
-              "On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
+              "On a Mac, clone new worktrees from a checkout cached in the Kodibri home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
             ),
           )}
         >
@@ -247,7 +247,7 @@ function LabsSettings() {
           title={m(msg`Beta: ${{ feature: m(msg("MCP gateway")) }}`)}
           footer={m(
             msg(
-              "Agents reach HTTP MCP servers through T3 Code, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
+              "Agents reach HTTP MCP servers through Kodibri, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
             ),
           )}
         >
